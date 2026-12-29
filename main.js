@@ -7,6 +7,29 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  const themeButton = document.querySelector(".theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const savedTheme = () => { try { return localStorage.getItem("theme"); } catch { return null; } };
+  const isDark = () => root.dataset.theme === "dark";
+  let themeTimer;
+  const setTheme = (dark) => {
+    if (dark === isDark()) return;
+    root.classList.add("theming");
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => root.classList.remove("theming"), 400);
+    root.dataset.theme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0d1615" : "#ffffff";
+    themeButton.setAttribute("aria-pressed", String(dark));
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { dark } }));
+  };
+  themeButton.setAttribute("aria-pressed", String(isDark()));
+  themeButton.addEventListener("click", () => {
+    const dark = !isDark();
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+    setTheme(dark);
+  });
+  systemDark.addEventListener("change", (e) => { if (!savedTheme()) setTheme(e.matches); });
+
   const toggle = document.querySelector(".menu-toggle");
   const menu = document.getElementById("menu");
   const backdrop = document.querySelector(".menu-backdrop");
@@ -48,6 +71,53 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+
+  // Hero: "fast", "accessible", "scalable" and "millions" each show their proof, once on load and then on demand.
+  const words = [...document.querySelectorAll(".word")];
+  const hint = document.querySelector(".proof-hint");
+  const showProof = (word) => {
+    words.forEach((w) => {
+      const on = w === word;
+      if (on && w.classList.contains("on")) return;
+      w.classList.toggle("on", on);
+      document.getElementById(`proof-${w.dataset.proof}`).classList.toggle("on", on);
+    });
+    hint.classList.toggle("on", !word);
+  };
+  let playTimer;
+  const pick = (word) => { clearTimeout(playTimer); showProof(word); };
+  words.forEach((word) => {
+    word.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pick(word); });
+    word.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && document.activeElement !== word) pick(null); });
+    word.addEventListener("focus", () => pick(word));
+    word.addEventListener("blur", () => pick(null));
+    word.addEventListener("click", () => pick(word));
+  });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Under five seconds in all, so it needs no pause control (WCAG 2.2.2).
+    const play = (i) => {
+      showProof(words[i] || null);
+      if (words[i]) playTimer = setTimeout(play, 1150, i + 1);
+    };
+    playTimer = setTimeout(play, 1000, 0);
+  }
+
+  // The contrast figure is measured from the live theme colours.
+  const luminance = (hex) => {
+    const full = hex.length === 4 ? hex.replace(/[^#]/g, "$&$&") : hex;
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const v = parseInt(full.slice(i, i + 2), 16) / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const showContrast = () => {
+    const css = getComputedStyle(root);
+    const [a, b] = ["--text", "--bg"].map((name) => luminance(css.getPropertyValue(name).trim())).sort((x, y) => y - x);
+    document.querySelector("[data-contrast]").textContent = (Math.floor((a + 0.05) / (b + 0.05) * 10) / 10).toFixed(1);
+  };
+  showContrast();
+  document.addEventListener("themechange", showContrast);
 
   const copyButton = document.querySelector(".copy-btn");
   const copyStatus = document.querySelector(".copy-status");
