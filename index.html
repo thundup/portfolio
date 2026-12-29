@@ -58,9 +58,33 @@
       <a class="link" href="resume.pdf" target="_blank">Résumé <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <div class="hero-visual fade d3" aria-hidden="true">
-    <figure class="frame back"><div class="dots"><i></i><i></i><i></i></div><img src="img/rates.jpg" alt=""></figure>
-    <figure class="frame front"><div class="dots"><i></i><i></i><i></i></div><img src="img/pf.jpg" alt=""></figure>
+  <div class="hero-visual fade d3">
+    <button class="badge-flip" type="button" aria-pressed="false">Turn the ID card over</button>
+    <div class="badge">
+      <div class="badge-body">
+        <div class="badge-face badge-front">
+          <div class="badge-top" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="badge-url" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg>tenzingbhutia.com</p>
+          <img src="img/tenzing.jpg" width="640" height="720" alt="Portrait of Tenzing Thundup Bhutia" draggable="false">
+          <p class="badge-name">Tenzing Bhutia</p>
+          <p class="badge-role"><span aria-hidden="true">&lt;</span>Senior Frontend Engineer<span aria-hidden="true"> /&gt;</span></p>
+          <span class="badge-shine" aria-hidden="true"></span>
+        </div>
+        <div class="badge-face badge-back" aria-hidden="true">
+          <div class="badge-top"><i></i><i></i><i></i><span>tenzing.ts</span></div>
+          <pre class="badge-code"><code><span class="ln"><span class="k">const</span> tenzing: <span class="t">Engineer</span> = {</span><span class="ln">  <span class="p">role</span>: <span class="s">"Senior Frontend"</span>,</span><span class="ln">  <span class="p">years</span>: <span class="n" data-yoe>7</span>, <span class="p">months</span>: <span class="n" data-moe>5</span>,</span><span class="ln">  <span class="p">stack</span>: [</span><span class="ln">    <span class="s">"React"</span>, <span class="s">"Next.js"</span>,</span><span class="ln">    <span class="s">"TypeScript"</span>,</span><span class="ln">  ],</span><span class="ln">  <span class="p">contributedTo</span>: [</span><span class="ln">    <span class="s">"propertyfinder.ae"</span>,</span><span class="ln">    <span class="s">"mortgagefinder.ae"</span>,</span><span class="ln">    <span class="s">"allgeo.com"</span>,</span><span class="ln">    <span class="s">"realtor.com"</span>,</span><span class="ln">    <span class="s">"traderjoes.com"</span>,</span><span class="ln">  ],</span><span class="ln">};</span></code></pre>
+          <p class="badge-term"><span>$</span> mail thundupttb@gmail.com<b></b></p>
+          <span class="badge-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <svg class="strap" aria-hidden="true">
+      <defs><linearGradient id="metal"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d5dada"/><stop offset="1" stop-color="#939c9b"/></linearGradient></defs>
+      <path class="strap-edge" id="strap-path"/><path class="strap-band"/>
+      <text dy="4" text-anchor="end"><textPath href="#strap-path">{ typescript } &#160; { react } &#160; { next.js } &#160; { typescript } &#160; { react }</textPath></text>
+      <g class="buckle"><rect x="-13" y="-3" width="26" height="12" rx="4" fill="url(#metal)"/><rect x="-5" y="7" width="10" height="28" rx="5" fill="url(#metal)"/></g>
+    </svg>
+    <span class="peg" aria-hidden="true"></span>
   </div>
 </header>
 
@@ -266,5 +290,6 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="badge.js"></script>
 </body>
 </html>

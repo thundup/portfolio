@@ -93,6 +93,7 @@
   const monthsWorked = (now.getFullYear() - careerStart.year) * 12 + (now.getMonth() - careerStart.month);
   const yoe = Math.floor(monthsWorked / 12);
   document.querySelectorAll("[data-yoe]").forEach((el) => { el.textContent = yoe; });
+  document.querySelectorAll("[data-moe]").forEach((el) => { el.textContent = monthsWorked % 12; });
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = description.content.replace(/\d+\+ years/, `${yoe}+ years`);
 
