@@ -130,12 +130,16 @@ h1 b { color: var(--text); font-weight: 600; }
 .word-fast.on span { animation: zip .42s var(--ease); }
 .word-accessible::after { content: ""; position: absolute; inset: 0 -.16em -.02em; border: 3px solid var(--brand); border-radius: .2em; clip-path: inset(0 100% 0 0); }
 .word-accessible.on::after { clip-path: inset(0); transition: clip-path .5s var(--ease); }
-.word-scalable.on span { animation: grow .55s var(--ease); transform-origin: 0 80%; }
+.word-scalable.on span { animation: grow .6s var(--ease); transform-origin: 0 80%; }
 
-.word-millions::after { content: ""; position: absolute; z-index: -1; inset: .1em -.12em 0; border-radius: .15em; background: var(--brand-soft); clip-path: inset(0 100% 0 0); }
-.word-millions.on::after { clip-path: inset(0); transition: clip-path .5s var(--ease); }
+/* Counts up to 1,000,000+, which then turns into the word. */
+.count { position: absolute; left: 0; top: 0; font-size: .66em; font-style: normal; line-height: 1.85; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; }
+.word-millions.counting .count { animation: count-out .8s linear; }
+.word-millions.counting span { animation: count-in .8s linear; }
+@keyframes count-out { 0%, 70% { opacity: 1; transform: none; } 81%, 100% { opacity: 0; transform: translateY(-.5em); } }
+@keyframes count-in { 0%, 80% { opacity: 0; transform: translateY(.45em); } 100% { opacity: 1; transform: none; } }
 @keyframes zip { from { transform: translateX(-1.1em) skewX(-18deg); opacity: 0; } 60% { transform: translateX(.08em) skewX(6deg); opacity: 1; } }
-@keyframes grow { from { transform: scale(.55); } 60% { transform: scale(1.06); } }
+@keyframes grow { from { transform: scale(.55); } 55% { transform: scale(1.12); } }
 .proof { display: grid; align-items: center; margin-top: 26px; font-size: 1rem; line-height: 1.5; color: var(--muted); }
 .proof-item { grid-area: 1 / 1; display: flex; align-items: center; gap: 14px; margin: 0; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .1s, visibility 0s .1s; }
 .proof-item.on { opacity: 1; visibility: visible; transform: none; transition: opacity .25s .1s, transform .35s var(--ease) .1s; }

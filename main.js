@@ -76,9 +76,32 @@
   const words = [...document.querySelectorAll(".word")];
   const proofOf = (word) => document.getElementById(`proof-${word.dataset.proof}`);
   // One word is always on with its proof: "millions" to begin with, then the last one picked.
+  const millions = document.querySelector(".word-millions");
+  const count = millions.querySelector(".count");
+  const stillMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let countFrame;
+  const countUp = () => {
+    cancelAnimationFrame(countFrame);
+    if (stillMotion.matches) return;
+    const start = performance.now();
+    const tick = (now) => {
+      // Grows tenfold at a steady pace: 1, 10, 100 ... 1,000,000+.
+      const progress = Math.min(1, Math.max(0, now - start) / 380);
+      count.textContent = Math.round(10 ** (6 * progress)).toLocaleString("en-US") + (progress === 1 ? "+" : "");
+      if (progress < 1) countFrame = requestAnimationFrame(tick);
+    };
+    tick(start);
+    millions.classList.add("counting");
+  };
+  millions.addEventListener("animationend", () => { millions.classList.remove("counting"); count.textContent = ""; });
   const showProof = (word) => words.forEach((w) => {
-    w.classList.toggle("on", w === word);
-    proofOf(w).classList.toggle("on", w === word);
+    const on = w === word;
+    if (w === millions) {
+      if (on && !w.classList.contains("on")) countUp();
+      if (!on) { cancelAnimationFrame(countFrame); w.classList.remove("counting"); }
+    }
+    w.classList.toggle("on", on);
+    proofOf(w).classList.toggle("on", on);
   });
   let playTimer;
   const pick = (word) => { clearTimeout(playTimer); showProof(word); };
