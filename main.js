@@ -4,7 +4,9 @@
 
   const bar = document.querySelector(".bar");
   const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 10);
-  onScroll();
+  // Wait for the first paint, so reading the scroll position doesn't force an early layout.
+  const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn));
+  afterPaint(onScroll);
   window.addEventListener("scroll", onScroll, { passive: true });
 
   const themeButton = document.querySelector(".theme-toggle");
@@ -206,6 +208,6 @@
     const current = skills.filter((el) => el.getBoundingClientRect().top <= line).pop() || skills[0];
     navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current.id}`));
   };
-  markSkill();
+  afterPaint(markSkill);
   window.addEventListener("scroll", markSkill, { passive: true });
 })();
