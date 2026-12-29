@@ -74,31 +74,26 @@
 
   // Hero: "fast", "accessible", "scalable" and "millions" each show their proof, once on load and then on demand.
   const words = [...document.querySelectorAll(".word")];
-  const hint = document.querySelector(".proof-hint");
-  const showProof = (word) => {
-    words.forEach((w) => {
-      const on = w === word;
-      if (on && w.classList.contains("on")) return;
-      w.classList.toggle("on", on);
-      document.getElementById(`proof-${w.dataset.proof}`).classList.toggle("on", on);
-    });
-    hint.classList.toggle("on", !word);
-  };
+  const proofOf = (word) => document.getElementById(`proof-${word.dataset.proof}`);
+  // One word is always on with its proof: "millions" to begin with, then the last one picked.
+  const showProof = (word) => words.forEach((w) => {
+    w.classList.toggle("on", w === word);
+    proofOf(w).classList.toggle("on", w === word);
+  });
   let playTimer;
   const pick = (word) => { clearTimeout(playTimer); showProof(word); };
   words.forEach((word) => {
     word.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pick(word); });
-    word.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && document.activeElement !== word) pick(null); });
     word.addEventListener("focus", () => pick(word));
-    word.addEventListener("blur", () => pick(null));
     word.addEventListener("click", () => pick(word));
   });
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     // Under five seconds in all, so it needs no pause control (WCAG 2.2.2).
     const play = (i) => {
-      showProof(words[i] || null);
-      if (words[i]) playTimer = setTimeout(play, 1150, i + 1);
+      showProof(words[i]);
+      if (i < words.length - 1) playTimer = setTimeout(play, 1150, i + 1);
     };
+    showProof(null); // start clear, end on the last word
     playTimer = setTimeout(play, 1000, 0);
   }
 
@@ -180,11 +175,14 @@
   document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
 
   const navLinks = document.querySelectorAll(".skill-nav a");
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${e.target.id}`));
-    });
-  }, { rootMargin: "-35% 0px -55% 0px" });
-  document.querySelectorAll(".skill").forEach((el) => spy.observe(el));
+  const skills = [...document.querySelectorAll(".skill")];
+  const side = document.querySelector(".skills-side");
+  const markSkill = () => {
+    // The current area is the last one whose top has passed a line just below the pinned heading.
+    const line = parseFloat(getComputedStyle(side).top) + 170;
+    const current = skills.filter((el) => el.getBoundingClientRect().top <= line).pop() || skills[0];
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current.id}`));
+  };
+  markSkill();
+  window.addEventListener("scroll", markSkill, { passive: true });
 })();

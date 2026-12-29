@@ -33,6 +33,11 @@
 
 <div class="bar">
   <a class="brand" href="#top"><span>tenzing</span>bhutia</a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <div class="bar-actions">
     <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -68,14 +73,14 @@
 <header class="hero" id="top">
   <div class="hero-text">
     <p class="hello fade">Hello, my name is <span class="brand-color">Tenzing</span>.</p>
-    <h1 class="fade d1">I'm a <b>Senior Frontend Engineer</b> building <span class="nb"><button class="word word-fast" type="button" data-proof="fast" aria-describedby="proof-fast"><span>fast</span></button>,</span> <span class="nb"><button class="word word-accessible" type="button" data-proof="accessible" aria-describedby="proof-accessible"><span>accessible</span></button></span> and <span class="nb"><button class="word word-scalable" type="button" data-proof="scalable" aria-describedby="proof-scalable"><span>scalable</span></button></span> web products used by <button class="word word-millions" type="button" data-proof="millions" aria-describedby="proof-millions"><span>millions</span></button> of people worldwide.</h1>
+    <h1 class="fade d1">I'm a <b>Senior Frontend Engineer</b> building <span class="nb"><button class="word word-fast" type="button" data-proof="fast" aria-describedby="proof-fast"><span>fast</span></button>,</span> <span class="nb"><button class="word word-accessible" type="button" data-proof="accessible" aria-describedby="proof-accessible"><span>accessible</span></button></span> and <span class="nb"><button class="word word-scalable" type="button" data-proof="scalable" aria-describedby="proof-scalable"><span>scalable</span></button></span> web products used by <button class="word word-millions on" type="button" data-proof="millions" aria-describedby="proof-millions"><span>millions</span></button> of people worldwide.</h1>
     <div class="proof fade d2">
-      <p class="proof-item proof-hint on" aria-hidden="true">Pick a highlighted word to see the proof.</p>
       <p class="proof-item" id="proof-fast"><span class="proof-bar" aria-hidden="true"><i></i></span><span><b>4.3 MB → 800 KB</b> of JavaScript on a React migration</span></p>
       <p class="proof-item" id="proof-accessible"><span class="proof-key" aria-hidden="true">Tab</span><span><b><span data-contrast>12.6</span>:1</b> contrast on body text. WCAG AA asks for 4.5:1</span></p>
       <p class="proof-item" id="proof-scalable"><span class="proof-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>10+ apps</b> run on my shared libraries</span></p>
-      <p class="proof-item" id="proof-millions"><span class="proof-crowd" aria-hidden="true"><i></i><i></i><i></i></span><span>Including <b>realtor.com</b>, <b>traderjoes.com</b> and <b>propertyfinder.ae</b></span></p>
+      <p class="proof-item on" id="proof-millions"><span class="proof-crowd" aria-hidden="true"><i></i><i></i><i></i></span><span>Worked on <b>realtor.com</b>, <b>traderjoes.com</b> and <b>propertyfinder.ae</b></span></p>
     </div>
+    <p class="proof-hint fade d2" aria-hidden="true">Pick a highlighted word for more.</p>
     <div class="hero-cta fade d2">
       <a class="btn" href="#work">See my work</a>
       <a class="link" href="resume.pdf" target="_blank">Résumé <span aria-hidden="true">→</span></a>
@@ -129,15 +134,17 @@
 
   <section id="skills" class="section tint">
     <div class="container">
-      <h2 class="title reveal">What I <span>do</span></h2>
-      <p class="subtitle reveal">Where I'm most useful on a product team.</p>
       <div class="skills">
-        <ol class="skill-nav" aria-label="Skill areas">
-          <li><a href="#s-arch" class="active">Frontend architecture</a></li>
-          <li><a href="#s-perf">Performance &amp; SEO</a></li>
-          <li><a href="#s-a11y">Accessibility &amp; i18n</a></li>
-          <li><a href="#s-full">Full-stack delivery</a></li>
-        </ol>
+        <div class="skills-side">
+          <h2 class="title reveal">What I <span>do</span></h2>
+          <p class="subtitle reveal">Where I'm most useful on a product team.</p>
+          <ol class="skill-nav" aria-label="Skill areas">
+            <li><a href="#s-arch" class="active">Frontend architecture</a></li>
+            <li><a href="#s-perf">Performance &amp; SEO</a></li>
+            <li><a href="#s-a11y">Accessibility &amp; i18n</a></li>
+            <li><a href="#s-full">Full-stack delivery</a></li>
+          </ol>
+        </div>
         <div class="skill-blocks">
           <article id="s-arch" class="skill reveal">
             <h3>Frontend architecture</h3>
